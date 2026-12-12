@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ee"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="O Meu Mês">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>O Meu Mês</title>
+<style>
+:root{--bg:#f5f4ee;--card:#fffefa;--ink:#293b31;--muted:#879087;--green:#466b53;--pale:#e7eee5;--line:#e9e9e1;--rust:#bd785f;--gold:#e9dfc9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:35px}
+main{max-width:680px;margin:auto;padding:22px 16px 35px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px}.mark{width:39px;height:39px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}.brand b{font:500 19px Georgia}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.month{border:1px solid var(--line);border-radius:11px;padding:8px;background:var(--card);color:var(--ink)}
+h1{font:500 31px/1.1 Georgia;margin:0 0 7px;letter-spacing:-.4px}.intro{color:var(--muted);font-size:13px;margin:0 0 19px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0}.balance{background:var(--green);color:#fff;border:0;padding:20px}.label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;opacity:.76}.big{font:500 38px Georgia;margin:8px 0 2px}.small{font-size:11px;color:var(--muted)}.balance .small{color:#e2e9e2}.balance-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff35;padding-top:13px;margin-top:16px}.balance-row span{display:block;font-size:10px;color:#dce5dc}.balance-row b{font-size:14px}.section-title{font:500 20px Georgia;margin:22px 2px 8px;display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:14px}.metric .emoji{font-size:18px}.metric b{display:block;font:500 23px Georgia;margin:5px 0 1px}.metric small{font-size:11px;color:var(--muted)}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;color:var(--ink);font:inherit;font-size:13px}.field.full{grid-column:1/-1}.btn{border:0;border-radius:11px;background:var(--green);color:#fff;padding:11px 15px;font-weight:600;font-size:12px}.btn.soft{background:var(--pale);color:var(--green)}.btn.ghost{background:transparent;color:var(--muted);padding:7px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.movement{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.movement:last-child{border:0}.moveleft{display:flex;gap:10px;align-items:center;min-width:0}.bubble{width:35px;height:35px;border-radius:12px;background:var(--pale);display:grid;place-items:center;flex-shrink:0}.movement strong{font-size:13px;white-space:nowrap}.movement small{display:block;color:var(--muted);font-size:10px}.minus{color:var(--rust)}.plus{color:var(--green)}.status{font-size:9px;padding:3px 7px;border-radius:20px;background:#f1eee5;color:#8b7651;margin-left:4px}.goalrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.goalrow:last-child{border:0}.goalrow b{font-size:13px}.goalrow small{display:block;color:var(--muted);font-size:10px}.bar{height:6px;border-radius:8px;background:#edf0e9;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:#83a087;border-radius:8px}.hint{background:#f4f0e5;border-radius:12px;padding:11px;color:#766c58;font-size:11px;margin-top:12px}.mutedcenter{text-align:center;color:var(--muted);font-size:12px;padding:17px 5px}.foot{text-align:center;color:#a1a79f;font-size:10px;margin:23px 0}.edit{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}
+@media(max-width:390px){main{padding:17px 12px}.big{font-size:33px}.card{padding:14px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand"><div class="mark">✳</div><div><b>o meu mês</b><small>orçamento sem complicações</small></div></div><input class="month" id="month" type="month"></header>
+<h1>Vamos ver como<br>está o teu mês.</h1><p class="intro">Regista os movimentos. As contas atualizam-se sozinhas.</p>
+<section class="card balance">
+<div class="label">Disponível para gerir*</div><div class="big" id="available">0,00 €</div><div class="small">Saldo das contas − dinheiro reservado − margem mínima</div>
+<div class="balance-row"><div><span>Nas contas</span><b id="bank">0 €</b></div><div><span>Reservado</span><b id="reserved">0 €</b></div><div><span>Margem protegida</span><b id="buffer">250 €</b></div></div>
+</section>
+<div class="grid">
+<div class="card metric"><span class="emoji">↗️</span><b id="income">0 €</b><small>Entradas este mês</small></div>
+<div class="card metric"><span class="emoji">↘️</span><b id="expenses">0 €</b><small>Despesas pagas</small></div>
+<div class="card metric"><span class="emoji">⏳</span><b id="pending">0 €</b><small>Por pagar</small></div>
+<div class="card metric"><span class="emoji">🌱</span><b id="surplus">0 €</b><small>Depois das despesas</small></div>
+</div>
+<div class="section-title">Adicionar movimento</div>
+<section class="card">
+<div class="form">
+<div class="field"><label>Tipo</label><select id="type"><option value="expense">Despesa</option><option value="income">Entrada</option></select></div>
+<div class="field"><label>Valor (€)</label><input id="amount" type="number" min=".01" step=".01" placeholder="0,00"></div>
+<div class="field"><label>Categoria</label><select id="category"><option>Alimentação</option><option>Casa</option><option>Gatas</option><option>Transportes</option><option>Desporto e bem-estar</option><option>Beleza e cuidados pessoais</option><option>Compras</option><option>Viagens</option><option>Presentes</option><option>Saúde</option><option>Subscrições</option><option>Outros</option><option>Salário</option><option>Rendimento extra</option></select></div>
+<div class="field"><label>Estado</label><select id="status"><option value="paid">Pago / recebido</option><option value="pending">Pendente</option></select></div>
+<div class="field full"><label>Descrição (opcional)</label><input id="description" placeholder="Ex.: supermercado, seguro, salário..."></div>
+</div><div class="actions"><button class="btn" onclick="addMove()">＋ Guardar movimento</button></div>
+</section>
+<div class="section-title">Movimentos <span class="small" id="count"></span></div>
+<section class="card" id="movements"><div class="mutedcenter">Ainda não há movimentos neste mês.</div></section>
+<div class="section-title">Saldos e poupanças <button class="edit" onclick="editSettings()">Editar valores ✎</button></div>
+<section class="card">
+<div class="goalrow"><div><b>CGD</b><small>Conta principal</small></div><b id="cgd">0 €</b></div>
+<div class="goalrow"><div><b>Revolut</b><small>Férias e despesas do dia a dia</small></div><b id="revolut">0 €</b></div>
+<div class="goalrow"><div><b>Numerário / outros</b><small>Dinheiro fora das contas</small></div><b id="cash">0 €</b></div>
+<div class="goalrow"><div><b>Cartão refeição</b><small>Saldo disponível</small></div><b id="meal">0 €</b></div>
+<div class="hint">A margem de 250 € fica protegida na conta à ordem. Os valores dos saldos são atualizados por ti; os movimentos servem para calcular o orçamento do mês e não alteram os saldos automaticamente.</div>
+</section>
+<section class="card">
+<div class="section-title" style="margin:0 0 8px">Objetivos</div>
+<div id="goals"></div>
+<div class="actions"><button class="btn soft" onclick="editGoals()">Editar objetivos</button></div>
+</section>
+<div class="foot">Os teus dados ficam guardados neste dispositivo · Exporta uma cópia regularmente.</div>
+<div class="actions" style="justify-content:center"><button class="btn soft" onclick="backup()">Exportar cópia</button><label class="btn soft">Importar cópia<input type="file" hidden accept="application/json" onchange="restore(event)"></label></div>
+</main>
+<script>
+const defaults={settings:{cgd:0,revolut:0,cash:0,meal:0,buffer:250},goals:[{name:'Fundo de emergência',value:0,target:1000},{name:'Férias',value:0,target:0},{name:'Despesas anuais',value:0,target:500}],moves:[]};
+let data;try{data=JSON.parse(localStorage.getItem('omeumes-data'))||structuredClone(defaults)}catch{data=structuredClone(defaults)}
+let month=new Date().toISOString().slice(0,7);const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const ico={'Alimentação':'🥑','Casa':'🏠','Gatas':'🐈','Transportes':'🚗','Desporto e bem-estar':'🧘','Beleza e cuidados pessoais':'🧴','Compras':'🛍️','Viagens':'✈️','Presentes':'🎁','Saúde':'🩺','Subscrições':'📱','Outros':'📦','Salário':'💶','Rendimento extra':'✨'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem('omeumes-data',JSON.stringify(data));render()}
+function current(){return data.moves.filter(m=>m.date.slice(0,7)===month)}
+function render(){
+ let ms=current(),paid=ms.filter(m=>m.status==='paid'),pending=ms.filter(m=>m.status==='pending'),income=paid.filter(m=>m.type==='income').reduce((s,m)=>s+m.amount,0),expenses=paid.filter(m=>m.type==='expense').reduce((s,m)=>s+m.amount,0),due=pending.filter(m=>m.type==='expense').reduce((s,m)=>s+m.amount,0);
+ let bank=data.settings.cgd+data.settings.revolut+data.settings.cash, reserved=data.goals.reduce((s,g)=>s+g.value,0), available=bank-reserved-data.settings.buffer;
+ $('bank').textContent=fmt(bank);$('reserved').textContent=fmt(reserved);$('buffer').textContent=fmt(data.settings.buffer);$('available').textContent=fmt(available);
+ $('income').textContent=fmt(income);$('expenses').textContent=fmt(expenses);$('pending').textContent=fmt(due);$('surplus').textContent=fmt(income-expenses-due);
+ ['cgd','revolut','cash','meal'].forEach(k=>$(k).textContent=fmt(data.settings[k]));
+ $('count').textContent=ms.length?ms.length+' registos':'';
+ $('movements').innerHTML=ms.length?[...ms].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(m=>`<div class="movement"><div class="moveleft"><div class="bubble">${ico[m.category]||'📦'}</div><div><b>${esc(m.description||m.category)}</b><small>${esc(m.date)} · ${esc(m.category)} ${m.status==='pending'?'<span class="status">Pendente</span>':''}</small></div></div><div style="text-align:right"><strong class="${m.type==='income'?'plus':'minus'}">${m.type==='income'?'+':'−'}${fmt(m.amount)}</strong><br><button class="edit" onclick="removeMove(${m.id})">apagar</button></div></div>`).join(''):'<div class="mutedcenter">Ainda não há movimentos neste mês.</div>';
+ $('goals').innerHTML=data.goals.map((g,i)=>`<div class="goalrow"><div style="flex:1"><b>${esc(g.name)}</b><small>${fmt(g.value)} ${g.target>0?'· meta '+fmt(g.target):''}</small>${g.target>0?`<div class="bar"><i style="width:${Math.min(100,g.value/g.target*100)}%"></i></div>`:''}</div><b>${g.target>0?Math.round(g.value/g.target*100)+'%':fmt(g.value)}</b></div>`).join('');
+}
+function addMove(){let amount=Number($('amount').value);if(!amount||amount<=0){alert('Indica um valor válido.');return}data.moves.push({id:Date.now(),date:month+'-'+new Date().getDate().toString().padStart(2,'0'),type:$('type').value,amount,category:$('category').value,status:$('status').value,description:$('description').value});$('amount').value='';$('description').value='';save()}
+function removeMove(id){if(confirm('Apagar este movimento?')){data.moves=data.moves.filter(m=>m.id!==id);save()}}
+function editSettings(){let s=data.settings;let vals=prompt('Introduz os saldos separados por vírgulas, nesta ordem: CGD, Revolut, numerário, cartão refeição, margem mínima.\\n\\nValores atuais: '+[s.cgd,s.revolut,s.cash,s.meal,s.buffer].join(', '));if(vals===null)return;let a=vals.split(',').map(x=>Number(x.trim().replace(',','.')));if(a.length!==5||a.some(x=>!Number.isFinite(x)||x<0)){alert('Confere os cinco valores.');return}['cgd','revolut','cash','meal','buffer'].forEach((k,i)=>s[k]=a[i]);save()}
+function editGoals(){let lines=data.goals.map(g=>`${g.name}: ${g.value}/${g.target}`).join('\\n');let val=prompt('Para cada objetivo, escreve valor atual e meta separados por vírgula, pela ordem abaixo:\\n'+lines+'\\n\\nExemplo: 150,1000\\n200,500\\n100,500');if(val===null)return;let rows=val.split('\\n');if(rows.length!==data.goals.length){alert('Indica uma linha por objetivo.');return}try{rows.forEach((r,i)=>{let a=r.split(',').map(Number);if(a.length!==2||a.some(x=>!Number.isFinite(x)||x<0))throw 0;data.goals[i].value=a[0];data.goals[i].target=a[1]});save()}catch{alert('Formato inválido. Usa valor,meta em cada linha.')}}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='o-meu-mes-backup.json';a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.moves||!x.goals)throw 0;data=x;save();alert('Cópia restaurada.')}catch{alert('Ficheiro inválido.')}};r.readAsText(f)}
+$('month').value=month;$('month').onchange=e=>{month=e.target.value||month;render()};render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
