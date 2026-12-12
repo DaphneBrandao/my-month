@@ -1,0 +1,27 @@
+O MEU MÊS — versão 2 (em testes)
+
+Esta versão usa Supabase para autenticação e sincronização na nuvem. Cada utilizador entra com o seu próprio email e só pode consultar os seus dados, através das políticas Row Level Security configuradas no projeto.
+
+IMPORTANTE ANTES DE PUBLICAR:
+1. A versão atual foi substituída apenas nesta pasta de trabalho. O site publicado não foi alterado.
+2. Testar primeiro com uma conta de teste e valores fictícios.
+3. Confirmar no Supabase que as tabelas profiles, accounts, goals, transactions e goal_movements existem e têm as colunas usadas pela aplicação.
+4. A chave incluída no index.html é a publishable key, destinada a aplicações frontend. Nunca colocar uma chave sb_secret ou service_role no código.
+5. A versão antiga guardava dados no localStorage do dispositivo. Esses dados não são migrados automaticamente. Não limpar os dados do browser nem desinstalar a PWA antes de exportar/recuperar uma cópia da versão antiga.
+
+Funcionalidades nesta versão:
+- Registo e login por email/password.
+- Criação automática de contas base, sem saldos predefinidos.
+- Movimentos de entrada, despesa e transferência.
+- Atualização calculada dos saldos a partir do saldo inicial e movimentos pagos.
+- Despesas pendentes não alteram saldos.
+- Objetivos personalizáveis com reforços e levantamentos.
+- Resumo mensal e despesas por categoria.
+- Dados associados ao utilizador autenticado.
+
+Limitações conhecidas desta versão de testes:
+- Categorias são uma lista base; ainda não existe gestão de categorias personalizadas.
+- Não existe edição de movimentos nem recorrências.
+- Os levantamentos de numerário são feitos como transferência para a conta Numerário.
+- As contribuições para objetivos são registadas como movimentos do objetivo; não transferem automaticamente dinheiro entre contas. Para refletir o dinheiro reservado, manter esse valor dentro do saldo da conta e considerar o total dos objetivos no painel.
+- Não há migração automática do localStorage antigo.
